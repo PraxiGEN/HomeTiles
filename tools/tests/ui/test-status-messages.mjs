@@ -118,7 +118,7 @@ const fields = [...header.slice(header.indexOf('struct Strings {'), header.index
   .matchAll(/const char\* (\w+);/g)].map((m) => m[1]);
 assert.deepEqual(fields.slice(89), ['message_age_now', 'message_age_minutes', 'message_age_hours', 'message_age_days']);
 const tables = [...read('src/core/i18n/i18n.cpp').matchAll(/static const Strings kStrings(\w+) = \{\n((?:\s+".*",\n){93})/g)];
-assert.equal(tables.length, 9, 'all nine languages');
+assert.equal(tables.length, 10, 'all ten languages');
 const ages = {};
 for (const [, lang, block] of tables) {
   const values = [...block.matchAll(/^\s+"(.*)",$/gm)].map((m) => m[1]);

@@ -99,6 +99,7 @@ const expected = {
   Es: ['Pulsación larga', 'Nunca'], Sk: ['Dlhé stlačenie', 'Nikdy'],
   Ru: ['Долго', 'Никогда'],
   It: ['Pressione prolungata', 'Mai'],
+  Zh: ['长按', '从不'],
 };
 const tables = [...i18n.matchAll(/^static const Strings kStrings(\w+) = \{\n([\s\S]*?)\n\};/gm)];
 assert.equal(tables.length, Object.keys(expected).length, 'every language');

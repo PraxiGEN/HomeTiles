@@ -29,6 +29,10 @@ const of = code => languages.find(language => language.code === code);
 // The panel text fonts' ranges with their Cyrillic fallbacks (the keys
 // draw in popup_layout::font28(), 28 to 48 px by layout).
 function fontRanges(name) {
+  // The Chinese fallback of the port is a TTF read at run time
+  // (src/fonts/cjk_fallback.cpp, /fonts/zh_fallback.ttf): CJK and the
+  // fullwidth forms it can draw, with no font file of the panel's own.
+  if (name.startsWith('ui_font_cjk_fallback_')) return [[0x2E80, 0x9FFF], [0xFF00, 0xFFEF]];
   const source = readRepoFile(`src/fonts/${name}.c`);
   const opts = /Opts:.*$/m.exec(source)[0];
   const ranges = [...opts.matchAll(/(?:-r|--range) (\S+)/g)].flatMap(match => match[1].split(',')).map(part => {

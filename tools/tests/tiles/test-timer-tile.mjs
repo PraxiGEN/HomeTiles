@@ -105,12 +105,12 @@ assert.ok(!fields.includes('timer_tile_note') && !fields.includes('timer_tap_sta
 const i18n = read('src/core/i18n/i18n.cpp');
 const tables = new Map([...i18n.matchAll(/static const Strings kStrings(\w+) = \{\n((?:\s+".*",\n){14})/g)]
   .map(([, lang, block]) => [lang, [...block.matchAll(/^\s+"(.*)",$/gm)].map((m) => JSON.parse(`"${m[1]}"`))]));
-assert.deepEqual([...tables.keys()].sort(), ['Cs', 'De', 'En', 'Es', 'Fr', 'It', 'Pl', 'Ru', 'Sk']);
+assert.deepEqual([...tables.keys()].sort(), ['Cs', 'De', 'En', 'Es', 'Fr', 'It', 'Pl', 'Ru', 'Sk', 'Zh']);
 const ICONS = new Set(read('src/tiles/icons/mdi_icons.cpp').match(/\{"[a-z0-9-]+", 0x/g).map((m) => m.slice(2, -5)));
 for (const [lang, values] of tables) {
   const [ofLength, , length, unnamed, words] = values.slice(9);
   assert.equal((ofLength.match(/%s/g) || []).length, 1, `${lang} timer_of_length keeps one %s`);
-  assert.ok(/:$/.test(length) && length.length > 2, `${lang} timer_length is a label with a colon`);
+  assert.ok((lang === 'Zh' ? /：$/.test(length) : /:$/.test(length)) && length.length > 2, `${lang} timer_length is a label with a colon`);
   if (lang === 'Fr') assert.ok(length.endsWith(' :'), 'French puts a no-break space before the colon');
   assert.equal((values[3].match(/%s/g) || []).length, 1, `${lang} timer_set_for keeps one %s`);
   assert.equal((unnamed.match(/%s/g) || []).length, 1, `${lang} timer_unnamed keeps one %s`);

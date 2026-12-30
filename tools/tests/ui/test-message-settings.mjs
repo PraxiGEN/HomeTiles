@@ -231,7 +231,7 @@ assert.ok(first > 0 && last - first === 65, 'the page\'s 66 texts are one block'
 for (const label of labels) assert.ok(header.includes(`const char* ${label};`), `${label} is a Strings field`);
 const source = read('src/core/i18n/i18n.cpp');
 const starts = [...source.matchAll(/static const Strings kStrings(\w+) = \{\n/g)];
-assert.equal(starts.length, 9, 'all nine languages');
+assert.equal(starts.length, 10, 'all ten languages');
 const titles = new Set();
 for (const start of starts) {
   // The table's literals up to the page's block, in order.
@@ -250,13 +250,13 @@ for (const start of starts) {
   for (const name of ['notify_rule_entity', 'notify_rule_when', 'notify_rule_value', 'notify_rule_text', 'notify_rule_icon', 'notify_rule_color',
                       'notify_rule_delay', 'notify_chime', 'notify_volume', 'notify_quiet_from', 'notify_quiet_to',
                       'notify_shake_every', 'notify_card_time', 'notify_rule_open_what', 'notify_rule_close']) {
-    assert.match(at(name), /:$/, `${start[1]} ${name}`);
+    assert.match(at(name), start[1] === 'Zh' ? /：$/ : /:$/, `${start[1]} ${name}`);
   }
   // The head names a rule's view in the text.
   assert.equal((at('notify_rule_opens').match(/%s/g) || []).length, 1, start[1]);
   titles.add(at('notify_title'));
 }
-assert.ok(titles.size >= 7, 'the title is translated');
+assert.ok(titles.size >= 8, 'the title is translated');
 
 // --- The requests to the Bridge, on the host -----------------------------------
 function findCompiler() {

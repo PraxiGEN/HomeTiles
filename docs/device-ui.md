@@ -124,7 +124,7 @@ The connected network, the networks around, and Ethernet on panels that have it.
 screen-settings-localization | Localization | Settings page with language, time zone, time format, date format and keyboard
 :::
 
-Languages: English, German, French, Polish, Czech, Slovak, Spanish, Italian and Russian. The time zone **Automatic** is the one of Home Assistant. The keyboard follows the language. The key beside **?123** shows its special letters, and holding a letter offers its accents.
+Languages: English, German, French, Polish, Czech, Slovak, Spanish, Italian, Russian and Chinese (简体中文). Tile titles support Cyrillic and Chinese characters in every text size through the Latin → Cyrillic → CJK fallback font chain. The time zone **Automatic** is the one of Home Assistant. The keyboard follows the language. The key beside **?123** shows its special letters, and holding a letter offers its accents. Chinese uses QWERTY for Latin input (entity names, passwords) and shows the Simplified Chinese interface through the CJK fallback fonts.
 
 ### System { #system }
 

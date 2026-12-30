@@ -22,8 +22,10 @@ for (const code of codes) {
     table(`static const LocaleProfile kLocale${code} = {`);
   const literals = [...source.matchAll(/"((?:[^"\\]|\\.)*)"/g)].map(m => m[1]);
   assert.ok(literals.length > 300, `${code}: strings found`);
+  // CJK text wraps between characters, so only runs of non-CJK characters
+  // are subject to the word-length limit (Latin compounds, URLs, keywords).
   const long = literals
-    .flatMap(text => text.split(/\s+|\\n|<br>/))
+    .flatMap(text => text.split(/[\s\u3000-\u303f\u4e00-\u9fff\uff00-\uffef]+|\\n|<br>/))
     .filter(word => !/^https?:/.test(word) && [...word].length > kMaxWord);
   assert.deepEqual(long, [], `${code}: words longer than ${kMaxWord} characters cannot wrap`);
 }

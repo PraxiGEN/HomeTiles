@@ -25,6 +25,7 @@
 #include "src/core/firmware/firmware_version.h"
 #include "src/core/firmware/github_update.h"
 #include "src/core/display/lvgl_tick_service.h"
+#include "src/fonts/cjk_fallback.h"
 #include "src/devices/guition_esp32_4848s040/s3_diagnostics.h"
 #include "src/ui/ui_manager.h"
 #include "src/ui/shared/ui_theme.h"
@@ -902,6 +903,9 @@ void setup() {
     while(1) delay(1000);
   }
   Serial.println("[Setup] Display OK");
+  // Mutable TTF fallback behind the static Chinese fonts (no-op without the
+  // font file on LittleFS). Needs lv_init() and the LittleFS mount, both done.
+  cjk_font_fallback_init();
   log_memory_status("after-display");
   Serial.flush();
 #if defined(DEVICE_WAVESHARE_TOUCH_LCD_X) || \

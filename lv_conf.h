@@ -1242,11 +1242,12 @@
 #endif /*LV_USE_FREETYPE*/
 
 /** Built-in TTF decoder */
-#define LV_USE_TINY_TTF 0
+/* AVATTO HA-XS01: runtime TTF fallback behind the static Chinese fonts. */
+#define LV_USE_TINY_TTF 1
 
 #if LV_USE_TINY_TTF
 /** Load TTF data from files */
-#define LV_TINY_TTF_FILE_SUPPORT 0
+#define LV_TINY_TTF_FILE_SUPPORT 1
 
 /** Glyph cache size (glyphs) */
 #define LV_TINY_TTF_CACHE_GLYPH_CNT 128
@@ -2015,14 +2016,15 @@
 #endif /*LV_USE_FS_STDIO*/
 
 /** POSIX */
-#define LV_USE_FS_POSIX 0
+/* AVATTO HA-XS01: A: maps to the LittleFS mount for the TTF fallback font. */
+#define LV_USE_FS_POSIX 1
 
 #if LV_USE_FS_POSIX
 /** Drive letter for POSIX (65 = 'A', 0 = disabled) */
-#define LV_FS_POSIX_LETTER 0
+#define LV_FS_POSIX_LETTER 65
 
 /** Working directory for POSIX */
-#define LV_FS_POSIX_PATH ""
+#define LV_FS_POSIX_PATH "/littlefs"
 
 /** Read cache size in bytes for POSIX (0 = disabled) */
 #define LV_FS_POSIX_CACHE_SIZE 0

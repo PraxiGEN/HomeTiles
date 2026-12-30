@@ -15,6 +15,20 @@ LV_FONT_DECLARE(ui_font_cyrillic_14);
 LV_FONT_DECLARE(ui_font_cyrillic_16);
 LV_FONT_DECLARE(ui_font_cyrillic_20);
 LV_FONT_DECLARE(ui_font_cyrillic_24);
+// Simplified Chinese glyphs, hung on the Cyrillic font's fallback:
+// ui_font_<size> -> ui_font_cyrillic_<size> -> ui_font_cjk_<size>.
+LV_FONT_DECLARE(ui_font_cjk_12);
+LV_FONT_DECLARE(ui_font_cjk_14);
+LV_FONT_DECLARE(ui_font_cjk_16);
+LV_FONT_DECLARE(ui_font_cjk_20);
+LV_FONT_DECLARE(ui_font_cjk_24);
+LV_FONT_DECLARE(ui_font_cjk_28);
+LV_FONT_DECLARE(ui_font_cjk_32);
+LV_FONT_DECLARE(ui_font_cjk_40);
+LV_FONT_DECLARE(ui_font_cjk_48);
+LV_FONT_DECLARE(ui_font_cjk_56);
+LV_FONT_DECLARE(ui_font_cjk_64);
+LV_FONT_DECLARE(ui_font_cjk_72);
 LV_FONT_DECLARE(ui_symbols_20);
 LV_FONT_DECLARE(ui_symbols_24);
 LV_FONT_DECLARE(ui_font_28);
